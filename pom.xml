@@ -43,7 +43,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>standalone-bom</artifactId>
                 <type>pom</type>
                 <scope>import</scope>
@@ -51,7 +51,7 @@
             </dependency>
 
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>fasterxml-bom</artifactId>
                 <type>pom</type>
                 <scope>import</scope>
@@ -72,7 +72,7 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>com.guicedee.maven</groupId>
+                <groupId>guiced.net.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
             </plugin>
             <plugin>
