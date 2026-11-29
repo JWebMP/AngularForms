@@ -1,11 +1,9 @@
-
 package com.jwebmp.angular.forms.enumerations;
 
 /**
  * Valid $error identification fields
  */
-public enum InputErrorValidations
-{
+public enum InputErrorValidations {
     required,
     email,
     max,
@@ -21,14 +19,12 @@ public enum InputErrorValidations
     week,
     month;
 
-    public String toFullString()
-    {
+    public String toFullString() {
         return "$error." + name().toLowerCase() + "";
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return name().toLowerCase();
     }
 }

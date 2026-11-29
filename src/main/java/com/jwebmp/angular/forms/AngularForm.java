@@ -23,44 +23,34 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportReference(value = "FormsModule", reference = "@angular/forms")
 @NgImportModule("FormsModule")
 @NgComponentReference(EventBusListenerDirective.class)
-public class AngularForm<J extends AngularForm<J>> extends Form<J> implements INgComponent<J>
-{
+public class AngularForm<J extends AngularForm<J>> extends Form<J> implements INgComponent<J> {
     private INgServiceProvider<?> formDataProvider;
 
-    AngularForm()
-    {
+    AngularForm() {}
 
-    }
-
-    public AngularForm(String id, INgServiceProvider<?> formDataProvider)
-    {
+    public AngularForm(String id, INgServiceProvider<?> formDataProvider) {
         setID(id);
         setFormDataProvider(formDataProvider);
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("#" + getID(), "ngForm");
         super.init();
     }
 
-    public J setFormDataProvider(INgServiceProvider<?> formDataProvider)
-    {
+    public J setFormDataProvider(INgServiceProvider<?> formDataProvider) {
         this.formDataProvider = formDataProvider;
-        if (this.formDataProvider != null)
-        {
+        if (this.formDataProvider != null) {
             addConfiguration(getNgComponentReference((Class<? extends IComponent<?>>) formDataProvider.getClass()));
         }
         return (J) this;
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         List<String> out = INgComponent.super.methods();
-        if (formDataProvider == null)
-        {
+        if (formDataProvider == null) {
             return out;
         }
 
@@ -68,46 +58,38 @@ public class AngularForm<J extends AngularForm<J>> extends Form<J> implements IN
 
         sendDataString.append("onSubmit() {\n");
 
-        List<NgInput> inputList = IGuiceContext.get(AnnotationHelper.class)
-                .getAnnotationFromClass(getClass(), NgInput.class);
+        List<NgInput> inputList =
+                IGuiceContext.get(AnnotationHelper.class).getAnnotationFromClass(getClass(), NgInput.class);
         StringBuilder inputs = new StringBuilder();
-        for (NgInput ngInput : inputList)
-        {
-            if (ngInput.additionalData())
-            {
-                inputs.append("\t\tthis." + getFormDataProvider().getAnnotation()
-                        .referenceName() +
-                        ".additionalData." + ngInput.value() + " = this." + ngInput.value() + ";\n");
+        for (NgInput ngInput : inputList) {
+            if (ngInput.additionalData()) {
+                inputs.append(
+                        "\t\tthis." + getFormDataProvider().getAnnotation().referenceName() + ".additionalData."
+                                + ngInput.value() + " = this." + ngInput.value() + ";\n");
             }
         }
         sendDataString.append(inputs.toString());
 
-
         sendDataString.append("""
                  this.%s.sendData(this.%s.%s);
                 }
-                """.formatted(getFormDataProvider().getAnnotation()
-                .referenceName(), getFormDataProvider().getAnnotation()
-                .referenceName(), getFormDataProvider().getAnnotation()
-                .variableName()));
+                """.formatted(
+                        getFormDataProvider().getAnnotation().referenceName(),
+                        getFormDataProvider().getAnnotation().referenceName(),
+                        getFormDataProvider().getAnnotation().variableName()));
         out.add(sendDataString.toString());
 
         return out;
     }
 
-    public INgServiceProvider<?> getFormDataProvider()
-    {
+    public INgServiceProvider<?> getFormDataProvider() {
         return formDataProvider;
     }
 
-    public String getServiceName()
-    {
-        if (formDataProvider == null)
-        {
+    public String getServiceName() {
+        if (formDataProvider == null) {
             return "formDataProvider";
         }
-        return getFormDataProvider().getAnnotation()
-                .referenceName();
+        return getFormDataProvider().getAnnotation().referenceName();
     }
-
 }

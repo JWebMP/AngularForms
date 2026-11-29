@@ -8,37 +8,31 @@ import com.jwebmp.core.base.html.Input;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AngularFormMessages<J extends AngularFormMessages<J>> extends DivSimple<J>
-{
+public class AngularFormMessages<J extends AngularFormMessages<J>> extends DivSimple<J> {
     private Input<?, ?> input;
     private List<Pair<InputErrorValidations, String>> formMessages = new ArrayList<>();
 
-    public AngularFormMessages(Input<?, ?> input)
-    {
+    public AngularFormMessages(Input<?, ?> input) {
         this.input = input;
     }
 
-    public J addMessage(InputErrorValidations validations, String messageString, boolean inline)
-    {
+    public J addMessage(InputErrorValidations validations, String messageString, boolean inline) {
         return addMessage(validations, messageString);
     }
 
-    public J addMessage(InputErrorValidations validations, String messageString)
-    {
+    public J addMessage(InputErrorValidations validations, String messageString) {
         formMessages.add(Pair.of(validations, messageString));
 
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             addAttribute("*ngIf", input.getName() + ".touched && " + input.getName() + ".invalid");
-            for (Pair<InputErrorValidations, String> formMessage : formMessages)
-            {
-                AngularFormMessage<?> message = new AngularFormMessage<>(formMessage.getKey(), formMessage.getValue(), input.getName());
+            for (Pair<InputErrorValidations, String> formMessage : formMessages) {
+                AngularFormMessage<?> message =
+                        new AngularFormMessage<>(formMessage.getKey(), formMessage.getValue(), input.getName());
                 message.setError(formMessage.getKey());
                 message.setErrorMessage(formMessage.getValue());
                 add(message);
@@ -47,13 +41,11 @@ public class AngularFormMessages<J extends AngularFormMessages<J>> extends DivSi
         super.init();
     }
 
-    public Input<?, ?> getInput()
-    {
+    public Input<?, ?> getInput() {
         return input;
     }
 
-    public J setInput(Input<?, ?> input)
-    {
+    public J setInput(Input<?, ?> input) {
         this.input = input;
         return (J) this;
     }

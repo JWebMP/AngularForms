@@ -12,11 +12,10 @@ public class FormRegexProvider implements INgDataType<FormRegexProvider> {
     public List<String> fields() {
         List<String> out = INgDataType.super.fields();
         RegularExpressionsDTO registeredExpressions = new RegularExpressionsDTO();
-        registeredExpressions.getRegularExpressions()
-                .forEach((name, pattern) -> {
-                    out.add("public static " + name + " : string = `" + pattern.toString()
-                            .replace("`", "\\`") + "`");
-                });
+        registeredExpressions.getRegularExpressions().forEach((name, pattern) -> {
+            out.add("public static " + name + " : string = `"
+                    + pattern.toString().replace("`", "\\`") + "`");
+        });
         return out;
     }
 }

@@ -4,49 +4,41 @@ import com.jwebmp.angular.forms.enumerations.InputErrorValidations;
 import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.core.base.html.Paragraph;
 
-public class AngularFormMessage<J extends AngularFormMessage<J>> extends DivSimple<J>
-{
+public class AngularFormMessage<J extends AngularFormMessage<J>> extends DivSimple<J> {
     private final InputErrorValidations validations;
     private final String messageString;
     private String fieldName;
     private InputErrorValidations error;
     private String errorMessage;
 
-    public AngularFormMessage(InputErrorValidations validations, String messageString, String fieldName)
-    {
+    public AngularFormMessage(InputErrorValidations validations, String messageString, String fieldName) {
         this.validations = validations;
         this.messageString = messageString;
         this.fieldName = fieldName;
     }
 
-    public InputErrorValidations getError()
-    {
+    public InputErrorValidations getError() {
         return error;
     }
 
-    public J setError(InputErrorValidations error)
-    {
+    public J setError(InputErrorValidations error) {
         this.error = error;
         return (J) this;
     }
 
-    public String getErrorMessage()
-    {
+    public String getErrorMessage() {
         return errorMessage;
     }
 
-    public J setErrorMessage(String errorMessage)
-    {
+    public J setErrorMessage(String errorMessage) {
         this.errorMessage = errorMessage;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("*ngIf", "" + fieldName + ".errors?.['" + error.toString() + "']");
-        add(new Paragraph<>().setText(messageString)
-                             .setTextOnly(true));
+        add(new Paragraph<>().setText(messageString).setTextOnly(true));
         super.init();
     }
 }

@@ -7,55 +7,36 @@ import com.jwebmp.core.base.interfaces.IComponentHTMLAttributeBase;
 import com.jwebmp.core.databind.IOnDataBind;
 import jakarta.validation.constraints.NotNull;
 
-public class AngularTSOnBind
-        implements IOnDataBind<AngularTSOnBind>
-{
+public class AngularTSOnBind implements IOnDataBind<AngularTSOnBind> {
     @Override
-    public void onBind(@NotNull IComponentDataBindingBase<?> component, String bindingValue)
-    {
-        if (Paragraph.class.isAssignableFrom(component.getClass()))
-        {
+    public void onBind(@NotNull IComponentDataBindingBase<?> component, String bindingValue) {
+        if (Paragraph.class.isAssignableFrom(component.getClass())) {
             configureForParagraph((Paragraph) component, bindingValue);
-        }
-        else if (Input.class.isAssignableFrom(component.getClass()))
-        {
+        } else if (Input.class.isAssignableFrom(component.getClass())) {
             configureForInput((Input) component, bindingValue);
-        }
-        else
-        {
-            IComponentHTMLAttributeBase.class.cast(component)
-                                             .addAttribute("[(ngModel)]", bindingValue);
+        } else {
+            IComponentHTMLAttributeBase.class.cast(component).addAttribute("[(ngModel)]", bindingValue);
         }
     }
 
-    private void configureForParagraph(Paragraph paragraph, String bindingValue)
-    {
-        if (bindingValue.contains("{{"))
-        {
+    private void configureForParagraph(Paragraph paragraph, String bindingValue) {
+        if (bindingValue.contains("{{")) {
             paragraph.setText(paragraph.getText(0) + bindingValue);
-        }
-        else
-        {
+        } else {
             paragraph.setText(paragraph.getText(0) + "{{" + bindingValue + "}}");
         }
     }
 
-    private void configureForInput(Input input, String bindingValue)
-    {
+    private void configureForInput(Input input, String bindingValue) {
 
-        if (bindingValue != null)
-        {
+        if (bindingValue != null) {
             input.addAttribute("[(ngModel)]", bindingValue);
-            if (input.getAttribute("name") == null)
-            {
+            if (input.getAttribute("name") == null) {
                 input.addAttribute("name", input.getID());
             }
             // input.addAttribute("#" + input.getID(), "ngModel");
-        }
-        else
-        {
+        } else {
             input.removeAttribute("[(ngModel)]");
         }
-
     }
 }
