@@ -12,9 +12,8 @@
     <artifactId>angular-forms</artifactId>
     <version>2.0.3-SNAPSHOT</version>
     <packaging>jar</packaging>
-    <name>Angular Forms</name>
-    <description>Angular Forms
-    </description>
+    <name>JWebMP Angular Forms</name>
+    <description>Generates Angular template-driven form controls, model bindings and validation messages from JWebMP components.</description>
     <url>https://github.com/JWebMP/AngularForms</url>
 
     <properties>
@@ -71,6 +70,14 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <failIfNoTests>true</failIfNoTests>
+                    <testFailureIgnore>false</testFailureIgnore>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>guiced.net.maven</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>

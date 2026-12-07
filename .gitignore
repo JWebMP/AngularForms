@@ -5,6 +5,7 @@ Thumbs.db
 /.jacocoverage/
 /build
 /target/
+/logs/
 /out/
 /**/.sonar/
 **.jacocoverage/
