@@ -1,0 +1,40 @@
+name: Angular Forms verification
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4.2.1
+        with:
+          distribution: oracle
+          java-version: '25'
+      - name: Set up Maven
+        uses: actionctl/setup-maven-cli@91780e83e5ea177cd5f05e192d38008a0bd3d4c6
+        with:
+          maven_version: '4.0.0-rc-7'
+          download_url_pattern: 'https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/4.0.0-rc-7/apache-maven-4.0.0-rc-7-bin.tar.gz'
+      - name: Configure public Maven repositories
+        uses: s4u/maven-settings-action@45b6ca948aeeb205adebe97c67b26e2b50896844
+        with:
+          sonatypeSnapshots: true
+          repositories: >-
+            [
+              {"id":"guicednet-releases","name":"Guiced public Maven releases","url":"https://maven.guiced.net/releases/",
+               "releases":{"enabled":"true"},"snapshots":{"enabled":"false"}},
+              {"id":"guicednet-snapshots","name":"Guiced public Maven snapshots","url":"https://maven.guiced.net/snapshots/",
+               "releases":{"enabled":"false"},"snapshots":{"enabled":"true"}}
+            ]
+      - name: Verify generated form markup
+        run: mvn -B -ntp -U -DHTTP_ENABLED=false -DHTTPS_ENABLED=false verify

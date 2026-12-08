@@ -31,7 +31,8 @@ public class AngularTSOnBind implements IOnDataBind<AngularTSOnBind> {
 
         if (bindingValue != null) {
             input.addAttribute("[(ngModel)]", bindingValue);
-            if (input.getAttribute("name") == null) {
+            String name = input.getAttribute("name");
+            if (name == null || name.isEmpty()) {
                 input.addAttribute("name", input.getID());
             }
             // input.addAttribute("#" + input.getID(), "ngModel");
